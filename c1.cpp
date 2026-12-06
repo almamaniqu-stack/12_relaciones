@@ -9,6 +9,10 @@ class Display{
 		string getTipo();	
 };
 
+string Display :: DisplayTipo(string a){
+	tipo = a;
+}
+
 string Display :: getTipo(){
 	return tipo;
 }
@@ -17,10 +21,20 @@ class Hora{
 	private:
 		int horas, minutos, segundos;
 	public:
-		Hora(int h, int m, int s);
-		int getHoras();
-		int getMinutos();
-		int getSegundos();
+		Hora(int h, int m, int s){
+			horas = h;
+			minutos = m;
+			segundos = s;
+		}
+		int getHoras(){
+			return horas;
+		}
+		int getMinutos(){
+			return minutos;
+		}
+		int getSegundos(){
+			return segundos;
+		}
 };
 
 
@@ -30,11 +44,11 @@ class Reloj{
 		Hora *pHora; 
 	public:
 		Reloj(int h, int m, int s){
+			pHora = new Hora(h, m, s);
+			pDisplay = new Display();
 			
-			pDisplay = NULL;
-			pHora = NULL; 
 		}
-		int AsignarDisplay(Display *pD){
+		string AsignarDisplay(Display *pD){
 			pDisplay = pD;
 		}
 		void mostrarReloj();
@@ -42,16 +56,21 @@ class Reloj{
 
 
 void Reloj :: mostrarReloj(){
-	cout << "Horas: " << cout << pHora << endl;
-	cout << "Tipo: " << cout << pDisplay << endl;
+	cout << "Horas: "  << pHora << endl;
+	cout << "Tipo: " << pDisplay << endl;
 	
 }
 
 
 
 int main(){
-	Reloj Reloj1(10, 15, 55, "Digital");
-	Reloj Reloj2(10, 15, 55, "Analogico");
+	Reloj Reloj1(10, 15, 55);
+	string *pT = ;
+	Reloj1.AsignarDisplay(pT);
 	Reloj1.mostrarReloj();
+	Reloj Reloj2(10, 15, 55);
+	Display Tipo2;
+	Tipo2.DisplayTipo("Analogico");
+	Reloj2.mostrarReloj();
 	return 0;
 }
