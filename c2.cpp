@@ -64,6 +64,8 @@ class Examen{
 			asignatura = a; ciclo = c; pFecha = NULL; pHora = NULL;
 		}
 		void MostrarExamen();
+		void setFecha(Fecha *pF);
+		void setHora(Hora *pH);
 };
 
 void Examen :: MostrarExamen(){
@@ -71,4 +73,21 @@ void Examen :: MostrarExamen(){
 	cout << "Ciclo: " << ciclo << endl;
 	pFecha -> mostrarFecha();
 	pHora -> mostrarHora();
+}
+
+void Examen :: setFecha(Fecha *pF){
+	pFecha = pF;
+}
+
+void Examen :: setHora(Hora *pH){
+	pHora = pH;
+}
+
+int main(){
+	Examen E1("Matematica", "Semestre II");
+	Hora H1(12, 35);
+	Fecha F1(4, 7, 2026);
+	E1.setHora(&H1);
+	E1.setFecha(&F1);
+	E1.MostrarExamen();
 }
