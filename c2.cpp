@@ -90,4 +90,5 @@ int main(){
 	E1.setHora(&H1);
 	E1.setFecha(&F1);
 	E1.MostrarExamen();
+	return 0;
 }
